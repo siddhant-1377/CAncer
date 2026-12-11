@@ -1,0 +1,19 @@
+services:
+  backend:
+    build: .
+    # The host ./model folder is mounted over the image's model/, so train the tabular model
+    # on first start if it is missing there. Image weights can be dropped in without rebuilding.
+    command: >
+      sh -c "[ -f model/model.pkl ] || python -m ml.train_tabular;
+             uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+    ports: ["8000:8000"]
+    volumes:
+      - ./model:/app/model
+      - ./data:/app/data     # persists prediction history
+  frontend:
+    build: .
+    command: streamlit run frontend/app.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    environment:
+      API_URL: http://backend:8000
+    depends_on: [backend]

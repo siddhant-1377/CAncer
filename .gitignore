@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# Reproducible artifacts: regenerate with `python -m ml.train_tabular`
+model/*.pkl
+model/*.json
+model/*.pt
+# Datasets and runtime DB
+data/images/
+data/*.db

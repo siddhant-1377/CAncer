@@ -1,0 +1,4 @@
+# Needed only for image inference and training (large download).
+# CPU-only wheels are much smaller:  pip install -r requirements-image.txt --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
